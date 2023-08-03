@@ -4,17 +4,17 @@ import { Analytics } from "@vercel/analytics/react";
 import { Providers } from "./providers";
 import { Metadata } from "next";
 import { cn } from "@/lib/utils";
-
+import { ThemeProvider } from "@/components/providers/theme-provider";
 const title =
   "Platforms Starter Kit – The all-in-one starter kit for building multi-tenant applications.";
 const description =
   "The Platforms Starter Kit is a full-stack Next.js app with multi-tenancy and custom domain support. Built with Next.js App Router, Vercel Postgres and the Vercel Domains API.";
-const image = "https://vercel.pub/thumbnail.png";
+const image = "https://rick.build/thumbnail.png";
 
 export const metadata: Metadata = {
   title,
   description,
-  icons: ["https://vercel.pub/favicon.ico"],
+  icons: ["https://rick.build/favicon.ico"],
   openGraph: {
     title,
     description,
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     title,
     description,
     images: [image],
-    creator: "@vercel",
+    creator: "@farsght_",
   },
-  metadataBase: new URL("https://vercel.pub"),
+  metadataBase: new URL("https://rick.build"),
 };
 
 export default function RootLayout({
@@ -39,7 +39,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={cn(cal.variable, inter.variable)}>
         <Providers>
-          {children}
+          <ThemeProvider>{children}</ThemeProvider>
           <Analytics />
         </Providers>
       </body>

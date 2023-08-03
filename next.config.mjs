@@ -1,8 +1,9 @@
 /**
  * @type {import('next').NextConfig}
  */
-module.exports = {
+const nextConfig = {
   experimental: {
+    appDir: true,
     serverActions: true,
   },
   images: {
@@ -15,7 +16,11 @@ module.exports = {
       "www.google.com",
       "flag.vercel.app",
       "illustrations.popsy.co",
+      "blob.vercel-storage.com",
+      "vercel-storage.com",
+      "3ibgapjraupndwxh.public.blob.vercel-storage.com",
     ],
   },
   reactStrictMode: false,
 };
+export default nextConfig;

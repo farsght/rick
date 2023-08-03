@@ -55,7 +55,7 @@ export default async function SiteHomePage({
                         src={data.user?.image}
                       />
                     ) : (
-                      <div className="absolute flex h-full w-full select-none items-center justify-center bg-stone-100 text-4xl text-stone-500">
+                      <div className="absolute flex h-full w-full select-none items-center justify-center bg-background text-4xl">
                         ?
                       </div>
                     )}

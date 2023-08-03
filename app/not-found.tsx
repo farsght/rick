@@ -6,7 +6,7 @@ export default function NotFound() {
     <div className="error-body flex min-h-screen w-full items-center justify-center bg-background">
       <div className="text-container text-center text-8xl">
         <Link href="/">
-          <h1>Not Found</h1>
+          <h1>oopsies</h1>
         </Link>
       </div>
     </div>

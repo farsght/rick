@@ -63,8 +63,8 @@ export default async function SiteHomePage({
                   <p className="ml-3 inline-block whitespace-nowrap align-middle text-sm font-semibold dark:text-white md:text-base">
                     {data.user?.name}
                   </p>
-                  <div className="h-6 border-l border-stone-600 dark:border-stone-400" />
-                  <p className="m-auto my-5 w-10/12 text-sm font-light text-stone-500 dark:text-stone-400 md:text-base">
+                  <div className="h-6 border-l border-gray-600 dark:border-gray-400" />
+                  <p className="m-auto my-5 w-10/12 text-sm font-light text-gray-500 dark:text-gray-400 md:text-base">
                     {toDateString(posts[0].createdAt)}
                   </p>
                 </div>
@@ -87,7 +87,7 @@ export default async function SiteHomePage({
               height={400}
               className="hidden dark:block"
             />
-            <p className="font-title text-2xl text-stone-600 dark:text-stone-400">
+            <p className="font-title text-2xl text-gray-600 dark:text-gray-400">
               No posts yet.
             </p>
           </div>

@@ -36,7 +36,7 @@ export default async function Sites({ limit }: { limit?: number }) {
         width={400}
         height={400}
       />
-      <p className="text-lg text-stone-500">
+      <p className="text-lg text-gray-500">
         You do not have any sites yet. Create one to get started.
       </p>
     </div>

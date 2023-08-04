@@ -3,7 +3,7 @@ import Form from "@/components/form";
 import { getSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { editUser } from "@/lib/actions";
-
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 export default async function SettingsPage() {
   const session = await getSession();
   if (!session) {
@@ -12,6 +12,15 @@ export default async function SettingsPage() {
   return (
     <div className="flex max-w-screen-xl flex-col space-y-12 p-8">
       <div className="flex flex-col space-y-6">
+        <Avatar className="h-48 w-48">
+          <AvatarImage
+            height={96}
+            width={96}
+            src={session.user.image!}
+            alt={session.user.name!}
+          />
+          <AvatarFallback accessKey={session.user.name!} />
+        </Avatar>
         <Form
           title="Name"
           description="Your name on this app."

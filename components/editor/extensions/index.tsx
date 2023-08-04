@@ -32,19 +32,18 @@ export const TiptapExtensions = [
     },
     blockquote: {
       HTMLAttributes: {
-        class: "border-l-4 border-stone-700",
+        class: "border-l-4 border-gray-700",
       },
     },
     codeBlock: {
       HTMLAttributes: {
-        class:
-          "rounded-sm bg-stone-100 p-5 font-mono font-medium text-stone-800",
+        class: "rounded-sm bg-gray-100 p-5 font-mono font-medium text-gray-800",
       },
     },
     code: {
       HTMLAttributes: {
         class:
-          "rounded-md bg-stone-200 px-1.5 py-1 font-mono font-medium text-black",
+          "rounded-md bg-gray-200 px-1.5 py-1 font-mono font-medium text-black",
         spellcheck: "false",
       },
     },
@@ -78,19 +77,19 @@ export const TiptapExtensions = [
     },
   }).configure({
     HTMLAttributes: {
-      class: "mt-4 mb-6 border-t border-stone-300",
+      class: "mt-4 mb-6 border-t border-gray-300",
     },
   }),
   TiptapLink.configure({
     HTMLAttributes: {
       class:
-        "text-stone-400 underline underline-offset-[3px] hover:text-stone-600 transition-colors cursor-pointer",
+        "text-gray-400 underline underline-offset-[3px] hover:text-gray-600 transition-colors cursor-pointer",
     },
   }),
   TiptapImage.configure({
     allowBase64: true,
     HTMLAttributes: {
-      class: "rounded-lg border border-stone-200",
+      class: "rounded-lg border border-gray-200",
     },
   }),
   Placeholder.configure({

@@ -5,7 +5,10 @@ import SidebarNav from "@/components/nav/sidebar-nav";
 import { UserAccountNav } from "@/components/user/user-account-nav";
 import { getSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import TabNav from "@/components/nav/tab-nav";
+import { ModeToggle } from "@/components/mode-toggle";
 
+import { ExamplesNav } from "@/components/nav/examples-nav";
 export default async function DashboardLayout({
   children,
 }: {
@@ -29,7 +32,20 @@ export default async function DashboardLayout({
           />
         </Suspense>
       </SidebarNav>
-      <div className="min-h-screen dark:bg-black sm:pl-60">{children}</div>
+
+      <div className="min-h-screen bg-background sm:pl-60">
+        <header className="sticky top-0 z-40 w-full border-b bg-background">
+          <div className="container flex h-16 items-center ">
+            <div className="flex flex-1 items-center justify-end space-x-4 ">
+              <nav className="mt-4 flex items-end space-x-8 px-8 ">
+                <ExamplesNav />
+                <ModeToggle />
+              </nav>
+            </div>
+          </div>
+        </header>
+        {children}
+      </div>
     </div>
   );
 }

@@ -18,6 +18,8 @@ const nextConfig = {
       "illustrations.popsy.co",
       "blob.vercel-storage.com",
       "vercel-storage.com",
+      "illustrations.popsy.co",
+
       "3ibgapjraupndwxh.public.blob.vercel-storage.com",
     ],
   },

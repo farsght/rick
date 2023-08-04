@@ -79,15 +79,14 @@ const getSuggestionItems = ({ query }: { query: string }) => {
       searchTerms: ["gpt"],
       icon: <Magic className="w-7 text-black dark:text-white" />,
     },
+
     {
-      title: "Send Feedback",
-      description: "Let us know how we can improve.",
-      icon: <MessageSquarePlus size={18} />,
-      command: ({ editor, range }: CommandProps) => {
-        editor.chain().focus().deleteRange(range).run();
-        window.open("https://github.com/vercel/platforms/issues", "_blank");
-      },
+      title: "Write Documentation",
+      description: "Use AI to document your code.",
+      searchTerms: ["document"],
+      icon: <Magic className="w-7 text-black dark:text-white" />,
     },
+
     {
       title: "Text",
       description: "Just start typing with plain text.",
@@ -277,6 +276,29 @@ const CommandList = ({
     },
   });
 
+  const { complete: complete2, isLoading: isLoading2 } = useCompletion({
+    id: "document",
+    api: "/api/document",
+    onResponse: (response) => {
+      if (response.status === 429) {
+        toast.error("You have reached your request limit for the day.");
+        va.track("Rate Limit Reached");
+        return;
+      }
+      editor.chain().focus().deleteRange(range).run();
+    },
+    onFinish: (_prompt, completion) => {
+      // highlight the generated text
+      editor.commands.setTextSelection({
+        from: range.from,
+        to: range.from + completion.length,
+      });
+    },
+    onError: () => {
+      toast.error("Something went wrong.");
+    },
+  });
+
   const selectItem = useCallback(
     (index: number) => {
       const item = items[index];
@@ -287,13 +309,15 @@ const CommandList = ({
         if (item.title === "Continue writing") {
           // we're using this for now until we can figure out a way to stream markdown text with proper formatting: https://github.com/steven-tey/novel/discussions/7
           complete(editor.getText());
+        } else if (item.title === "Write Documentation") {
+          complete2(editor.getText());
           // complete(editor.storage.markdown.getMarkdown());
         } else {
           command(item);
         }
       }
     },
-    [complete, command, editor, items],
+    [complete, command, editor, items, complete2],
   );
 
   useEffect(() => {

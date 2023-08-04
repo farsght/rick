@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 
 import { NodeSelector } from "./node-selector";
+import { ColorSelector } from "./color-selector";
+import { LinkSelector } from "./link-selector";
 import { cn } from "@/lib/utils";
 
 export interface BubbleMenuItem {
@@ -67,16 +69,19 @@ export const EditorBubbleMenu: FC<EditorBubbleMenuProps> = (props) => {
       moveTransition: "transform 0.15s ease-out",
       onHidden: () => {
         setIsNodeSelectorOpen(false);
+        setIsColorSelectorOpen(false);
+        setIsLinkSelectorOpen(false);
       },
     },
   };
 
   const [isNodeSelectorOpen, setIsNodeSelectorOpen] = useState(false);
-
+  const [isColorSelectorOpen, setIsColorSelectorOpen] = useState(false);
+  const [isLinkSelectorOpen, setIsLinkSelectorOpen] = useState(false);
   return (
     <BubbleMenu
       {...bubbleMenuProps}
-      className="flex rounded border border-gray-200 bg-white shadow-xl"
+      className="flex w-fit divide-x divide-muted rounded border  bg-background shadow-xl"
     >
       <NodeSelector
         editor={props.editor}
@@ -86,19 +91,39 @@ export const EditorBubbleMenu: FC<EditorBubbleMenuProps> = (props) => {
         }}
       />
 
-      {items.map((item, index) => (
-        <button
-          key={index}
-          onClick={item.command}
-          className="p-2 text-gray-600 hover:bg-gray-100 active:bg-gray-200"
-        >
-          <item.icon
-            className={cn("h-4 w-4", {
-              "text-blue-500": item.isActive(),
-            })}
-          />
-        </button>
-      ))}
+      <LinkSelector
+        editor={props.editor}
+        isOpen={isLinkSelectorOpen}
+        setIsOpen={() => {
+          setIsLinkSelectorOpen(!isLinkSelectorOpen);
+          setIsColorSelectorOpen(false);
+          setIsNodeSelectorOpen(false);
+        }}
+      />
+      <div className="flex">
+        {items.map((item, index) => (
+          <button
+            key={index}
+            onClick={item.command}
+            className="p-2 text-gray-600 hover:bg-gray-100 active:bg-gray-200"
+          >
+            <item.icon
+              className={cn("h-4 w-4", {
+                "text-blue-500": item.isActive(),
+              })}
+            />
+          </button>
+        ))}
+      </div>
+      <ColorSelector
+        editor={props.editor}
+        isOpen={isColorSelectorOpen}
+        setIsOpen={() => {
+          setIsColorSelectorOpen(!isColorSelectorOpen);
+          setIsNodeSelectorOpen(false);
+          setIsLinkSelectorOpen(false);
+        }}
+      />
     </BubbleMenu>
   );
 };

@@ -166,6 +166,85 @@ export default function Editor({ post }: { post: PostWithSite }) {
     data.description,
   ]);
 
+  const {
+    complete: complete2,
+    completion: completion2,
+    isLoading: isLoading2,
+    stop: stop2,
+  } = useCompletion({
+    id: "document",
+    api: "/api/document",
+    onFinish: (_prompt, completion) => {
+      editor?.commands.setTextSelection({
+        from: editor.state.selection.from - completion.length,
+        to: editor.state.selection.from,
+      });
+    },
+    onError: (err) => {
+      toast.error(err.message);
+      if (err.message === "You have reached your request limit for the day.") {
+        va.track("Rate Limit Reached");
+      }
+    },
+  });
+
+  const prev2 = useRef("");
+
+  // Insert chunks of the generated text
+  useEffect(() => {
+    const diff = completion2.slice(prev2.current.length);
+    prev2.current = completion2;
+    editor?.commands.insertContent(diff);
+  }, [isLoading2, editor, completion2]);
+
+  useEffect(() => {
+    // if user presses escape or cmd + z and it's loading,
+    // stop the request, delete the completion, and insert back the "++"
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" || (e.metaKey && e.key === "z")) {
+        stop2();
+        if (e.key === "Escape") {
+          editor?.commands.deleteRange({
+            from: editor.state.selection.from - completion2.length,
+            to: editor.state.selection.from,
+          });
+        }
+        editor?.commands.insertContent("++");
+      }
+    };
+    const mousedownHandler = (e: MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      stop2();
+      if (window.confirm("AI writing paused. Continue?")) {
+        complete2(
+          `Title: ${data.title}\n Description: ${data.description}\n\n ${
+            editor?.getText() || " "
+          }`,
+        );
+      }
+    };
+    if (isLoading2) {
+      document.addEventListener("keydown", onKeyDown);
+      window.addEventListener("mousedown", mousedownHandler);
+    } else {
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("mousedown", mousedownHandler);
+    }
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("mousedown", mousedownHandler);
+    };
+  }, [
+    stop2,
+    isLoading2,
+    editor,
+    complete2,
+    completion2.length,
+    data.title,
+    data.description,
+  ]);
+
   // Hydrate the editor with the content
   useEffect(() => {
     if (editor && post?.content && !hydrated) {

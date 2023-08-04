@@ -163,7 +163,7 @@ export default function TabNav({ children }: { children: ReactNode }) {
           icon: <GearIcon width={16} />,
         },
       ];
-    } else if (segments[0] === "database") {
+    } else if (segments[0] === "settings") {
       return [
         {
           name: "Collections",
@@ -503,7 +503,7 @@ export default function TabNav({ children }: { children: ReactNode }) {
   if (tabs.length === 0) {
     return (
       <>
-        <div className="container px-2">
+        <div className="">
           <ComponentPropTemplate
             metadata={metadata}
             title={metadata.title}
@@ -518,7 +518,7 @@ export default function TabNav({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div className="container px-2">
+      <div className=" ">
         <ComponentPropTemplate
           metadata={metadata}
           title={metadata.title}

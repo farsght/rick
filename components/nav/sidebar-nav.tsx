@@ -1,5 +1,5 @@
 "use client";
-
+import { PiRobot } from "react-icons/pi";
 import { siteConfig } from "@/config/site";
 import {
   ArrowLeftIcon,
@@ -67,25 +67,37 @@ const SidebarNav = ({ children }: NavProps) => {
         {
           name: "Back to All Sites",
           href: "/sites",
-          icon: <ArrowLeft width={18} />,
+          icon: <ArrowLeftIcon width={18} />,
         },
         {
           name: "Posts",
           href: `/site/${id}`,
           isActive: segments.length === 2,
-          icon: <Newspaper width={18} />,
+          icon: <Pencil2Icon width={18} />,
+        },
+        {
+          name: "Email",
+          href: `/site/${id}/email`,
+          isActive: segments.includes("email"),
+          icon: <EnvelopeClosedIcon width={18} />,
+        },
+        {
+          name: "AI",
+          href: `/site/${id}/ai`,
+          isActive: segments.includes("ai"),
+          icon: <PiRobot width={18} />,
         },
         {
           name: "Analytics",
           href: `/site/${id}/analytics`,
           isActive: segments.includes("analytics"),
-          icon: <BarChart3 width={18} />,
+          icon: <BarChartIcon width={18} />,
         },
         {
           name: "Settings",
           href: `/site/${id}/settings`,
           isActive: segments.includes("settings"),
-          icon: <Settings width={18} />,
+          icon: <GearIcon width={18} />,
         },
       ];
     } else if (segments[0] === "post" && id) {
@@ -93,7 +105,7 @@ const SidebarNav = ({ children }: NavProps) => {
         {
           name: "Back to All Posts",
           href: siteId ? `/site/${siteId}` : "/sites",
-          icon: <ArrowLeft width={18} />,
+          icon: <ArrowLeftIcon width={18} />,
         },
         {
           name: "Editor",
@@ -104,7 +116,7 @@ const SidebarNav = ({ children }: NavProps) => {
           name: "Settings",
           href: `/post/${id}/settings`,
           isActive: segments.includes("settings"),
-          icon: <Settings width={18} />,
+          icon: <GearIcon width={18} />,
         },
       ];
     }
@@ -113,19 +125,19 @@ const SidebarNav = ({ children }: NavProps) => {
         name: "Overview",
         href: "/",
         isActive: segments.length === 0,
-        icon: <LayoutDashboard width={18} />,
+        icon: <MixIcon width={18} height={18} fill="true" />,
       },
       {
         name: "Sites",
         href: "/sites",
         isActive: segments[0] === "sites",
-        icon: <Globe width={18} />,
+        icon: <Pencil2Icon width={18} />,
       },
       {
         name: "Settings",
         href: "/settings",
         isActive: segments[0] === "settings",
-        icon: <Settings width={18} />,
+        icon: <GearIcon width={18} />,
       },
     ];
   }, [segments, id, siteId]);
@@ -151,7 +163,7 @@ const SidebarNav = ({ children }: NavProps) => {
         {
           name: "Back to production",
           href: siteId ? `/dev/${siteId}` : "/sites",
-          icon: <ArrowLeft width={16} />,
+          icon: <ArrowLeftIcon width={16} />,
         },
         {
           name: "Editor",
@@ -176,9 +188,9 @@ const SidebarNav = ({ children }: NavProps) => {
         icon: <GitHubLogoIcon width={16} />,
       },
       {
-        name: "Settings",
-        href: "/dash/settings",
-        isActive: segments[0] === "settings",
+        name: "Account",
+        href: "/account",
+        isActive: segments[0] === "account",
         icon: <GearIcon width={16} />,
       },
     ];
@@ -213,9 +225,9 @@ const SidebarNav = ({ children }: NavProps) => {
       >
         <div className="grid gap-2">
           <div className="flex items-center space-x-2 rounded-md  ">
-            <div className="h-16 rotate-[30deg] border-l border-muted" />
+            <div className="h-24 rotate-[30deg] border-l border-muted" />
             <Link href="/" className=" items-center space-x-1 md:flex">
-              <span className=" text-3xl font-extrabold leading-tight tracking-tighter sm:text-2xl md:text-2xl lg:text-2xl">
+              <span className=" ml-2 text-3xl font-extrabold leading-tight tracking-tighter sm:text-2xl md:text-2xl lg:text-2xl">
                 {siteConfig.name}
               </span>
             </Link>

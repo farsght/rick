@@ -5,6 +5,8 @@ import { Providers } from "./providers";
 import { Metadata } from "next";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { Toaster } from "@/components/ui/toaster";
+
 const title =
   "Platforms Starter Kit – The all-in-one starter kit for building multi-tenant applications.";
 const description =
@@ -20,6 +22,10 @@ export const metadata: Metadata = {
     description,
     images: [image],
   },
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "white" },
+    { media: "(prefers-color-scheme: dark)", color: "black" },
+  ],
   twitter: {
     card: "summary_large_image",
     title,
@@ -37,11 +43,22 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn(cal.variable, inter.variable)}>
+      <body
+        className={cn(
+          "min-h-screen bg-background font-sans antialiased",
+          cal.variable,
+          inter.variable,
+        )}
+      >
         <Providers>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider attribute="class" defaultTheme="dark">
+            <div className=" relative flex min-h-screen flex-col">
+              <main className="grow">{children}</main>
+            </div>{" "}
+          </ThemeProvider>
           <Analytics />
         </Providers>
+        <Toaster />
       </body>
     </html>
   );

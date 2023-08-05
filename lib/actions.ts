@@ -1,7 +1,7 @@
 "use server";
 
 import prisma from "@/lib/prisma";
-import { Post, Site } from "@prisma/client";
+import { Post, Site, Team } from "@prisma/client";
 import { revalidateTag } from "next/cache";
 import { withPostAuth, withSiteAuth } from "./auth";
 import { getSession } from "@/lib/auth";
@@ -295,7 +295,7 @@ export const updatePost = async (data: Post) => {
     // if the site has a custom domain, we need to revalidate those tags too
     post.site?.customDomain &&
       (await revalidateTag(`${post.site?.customDomain}-posts`),
-      await revalidateTag(`${post.site?.customDomain}-${post.slug}`));
+        await revalidateTag(`${post.site?.customDomain}-${post.slug}`));
 
     return response;
   } catch (error: any) {
@@ -357,7 +357,7 @@ export const updatePostMetadata = withPostAuth(
       // if the site has a custom domain, we need to revalidate those tags too
       post.site?.customDomain &&
         (await revalidateTag(`${post.site?.customDomain}-posts`),
-        await revalidateTag(`${post.site?.customDomain}-${post.slug}`));
+          await revalidateTag(`${post.site?.customDomain}-${post.slug}`));
 
       return response;
     } catch (error: any) {
@@ -419,6 +419,50 @@ export const editUser = async (
     if (error.code === "P2002") {
       return {
         error: `This ${key} is already in use`,
+      };
+    } else {
+      return {
+        error: error.message,
+      };
+    }
+  }
+};
+export const createTeam = async (formData: FormData) => {
+  const session = await getSession();
+  if (!session?.user.id) {
+    return {
+      error: "Not authenticated",
+    };
+  }
+
+  const name = formData.get("name") as string;
+  const description = formData.get("description") as string;
+  const slug = formData.get("slug") as string;
+
+  try {
+    const response = await prisma.team.create({
+      data: {
+        name,
+        description,
+        slug,
+        users: {
+          create: {
+            role: 'member', // assuming that a user who creates a project becomes a member by default
+            user: {
+              connect: {
+                id: session.user.id,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    return response;
+  } catch (error: any) {
+    if (error.code === "P2002") {
+      return {
+        error: `This subdomain is already taken`,
       };
     } else {
       return {

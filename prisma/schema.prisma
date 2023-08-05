@@ -28,6 +28,9 @@ model User {
   sessions      Session[]
   sites         Site[]
   posts         Post[]
+  teams        TeamUser[]
+  TeamMessages TeamMessages[]
+  Notifications   Notifications[]
 }
 
 model Account {
@@ -120,4 +123,84 @@ model Example {
   url           String?
   image         String? @db.Text
   imageBlurhash String? @db.Text
+}
+
+
+
+model Team {
+  id              String            @id @default(cuid())
+  name            String
+  slug            String            @unique
+  description     String?
+  logo            String?  @db.Text @default("https://public.blob.vercel-storage.com/eEZHAoPTOBSYGBE3/JRajRyC-PhBHEinQkupt02jqfKacBVHLWJq7Iy.png")
+  font            String   @default("font-cal")
+  image           String?  @db.Text @default("https://public.blob.vercel-storage.com/eEZHAoPTOBSYGBE3/hxfcV5V-eInX3jbVUhjAt1suB7zB88uGd1j20b.png")
+  imageBlurhash   String?  @db.Text @default("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAhCAYAAACbffiEAAAACXBIWXMAABYlAAAWJQFJUiTwAAABfUlEQVR4nN3XyZLDIAwE0Pz/v3q3r55JDlSBplsIEI49h76k4opexCK/juP4eXjOT149f2Tf9ySPgcjCc7kdpBTgDPKByKK2bTPFEdMO0RDrusJ0wLRBGCIuelmWJAjkgPGDSIQEMBDCfA2CEPM80+Qwl0JkNxBimiaYGOTUlXYI60YoehzHJDEm7kxjV3whOQTD3AaCuhGKHoYhyb+CBMwjIAFz647kTqyapdV4enGINuDJMSScPmijSwjCaHeLcT77C7EC0C1ugaCTi2HYfAZANgj6Z9A8xY5eiYghDMNQBJNCWhASot0jGsSCUiHWZcSGQjaWWCDaGMOWnsCcn2QhVkRuxqqNxMSdUSElCDbp1hbNOsa6Ugxh7xXauF4DyM1m5BLtCylBXgaxvPXVwEoOBjeIFVODtW74oj1yBQah3E8tyz3SkpolKS9Geo9YMD1QJR1Go4oJkgO1pgbNZq0AOUPChyjvh7vlXaQa+X1UXwKxgHokB2XPxbX+AnijwIU4ahazAAAAAElFTkSuQmCC")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  users           TeamUser[]
+  invites         TeamInvite[]
+  TeamMessages    TeamMessages[]
+  Notifications   Notifications[]
+}
+
+model TeamUser {
+  id        String   @id @default(cuid())
+  role      String   @default("member")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  team   Team  @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  teamId String
+
+  @@index([userId])
+  @@index([teamId])
+}
+
+model TeamInvite {
+  email     String
+  expires   DateTime
+  team   Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  teamId String
+  createdAt DateTime @default(now())
+
+  @@unique([email, teamId])
+  @@index([teamId])
+}
+
+model TeamMessages {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  team      Team  @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  teamId    String
+  message   String
+
+  @@index([userId])
+  @@index([teamId])
+}
+
+enum NotificationType {
+  INVITE
+  MESSAGE
+}
+
+model Notifications {
+  id        String           @id @default(cuid())
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  team   Team         @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  teamId String
+  message   String
+  seen      Boolean          @default(false)
+  type      NotificationType
+
+  @@unique([userId, teamId])
+  @@index([userId])
+  @@index([teamId])
 }

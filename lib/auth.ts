@@ -1,3 +1,4 @@
+
 import { getServerSession, type NextAuthOptions } from "next-auth";
 import GitHubProvider from "next-auth/providers/github";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
@@ -129,5 +130,25 @@ export function withPostAuth(action: any) {
     }
 
     return action(formData, post, key);
+  };
+}
+
+
+
+export function withUserAuth(action: any) {
+  return async (formData: FormData | null, userId: string, key: string | null) => {
+    const session = await getSession();
+    if (!session?.user.id) {
+      return {
+        error: "Not authenticated",
+      };
+    }
+    if (userId !== session.user.id) {
+      return {
+        error: "Not authorized",
+      };
+    }
+
+    return action(formData, userId, key);
   };
 }

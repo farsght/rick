@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { experimental_useFormStatus as useFormStatus } from "react-dom";
 import { cn } from "@/lib/utils";
 import LoadingDots from "@/components/icons/loading-dots";
-import { useModal } from "./provider";
+import { useModal } from "../modal/provider";
 import va from "@vercel/analytics";
 import { useEffect, useState } from "react";
 

@@ -50,7 +50,7 @@ const SidebarNav = ({ children }: NavProps) => {
 
   const segments = useSelectedLayoutSegments();
   const { id } = useParams() as { id?: string };
-
+  const { slug } = useParams() as { slug?: string };
   const [siteId, setSiteId] = useState<string | null>();
 
   useEffect(() => {
@@ -100,6 +100,44 @@ const SidebarNav = ({ children }: NavProps) => {
           icon: <GearIcon width={18} />,
         },
       ];
+    } else if (segments[0] === "team" && slug) {
+      return [
+        {
+          name: "Back to Teams",
+          href: "/teams",
+          icon: <ArrowLeftIcon width={18} />,
+        },
+        {
+          name: "Posts",
+          href: `/site/${id}`,
+          isActive: segments.length === 2,
+          icon: <Pencil2Icon width={18} />,
+        },
+        {
+          name: "Email",
+          href: `/team/${id}/email`,
+          isActive: segments.includes("email"),
+          icon: <EnvelopeClosedIcon width={18} />,
+        },
+        {
+          name: "AI",
+          href: `/team/${id}/ai`,
+          isActive: segments.includes("ai"),
+          icon: <PiRobot width={18} />,
+        },
+        {
+          name: "Analytics",
+          href: `/team/${id}/analytics`,
+          isActive: segments.includes("analytics"),
+          icon: <BarChartIcon width={18} />,
+        },
+        {
+          name: "Settings",
+          href: `/team/${id}/settings`,
+          isActive: segments.includes("settings"),
+          icon: <GearIcon width={18} />,
+        },
+      ];
     } else if (segments[0] === "post" && id) {
       return [
         {
@@ -125,7 +163,13 @@ const SidebarNav = ({ children }: NavProps) => {
         name: "Overview",
         href: "/",
         isActive: segments.length === 0,
-        icon: <MixIcon width={18} height={18} fill="true" />,
+        icon: <HomeIcon width={18} height={18} fill="true" />,
+      },
+      {
+        name: "Team",
+        href: "/teams",
+        isActive: segments[0] === "teams",
+        icon: <DashboardIcon width={18} />,
       },
       {
         name: "Sites",

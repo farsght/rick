@@ -8,24 +8,26 @@ export default async function SiteAnalyticsLayout({
   params,
   children,
 }: {
-  params: { id: string };
+  params: { slug: string };
   children: ReactNode;
 }) {
   const session = await getSession();
   if (!session) {
     redirect("/login");
   }
-  const data = await prisma.site.findUnique({
+  const data = await prisma.team.findUnique({
     where: {
-      id: params.id,
+      slug: params.slug,
+      users: {
+        some: {
+          userId: session.user.id,
+          role: "member",
+        },
+      },
     },
   });
 
-  if (!data || data.userId !== session.user.id) {
-    notFound();
-  }
-
-  const url = `${data.subdomain}.${process.env.NEXT_PUBLIC_ROOT_DOMAIN}`;
+  const url = `${data.slug}.${process.env.NEXT_PUBLIC_ROOT_DOMAIN}`;
 
   return (
     <>
@@ -37,7 +39,7 @@ export default async function SiteAnalyticsLayout({
           href={
             process.env.NEXT_PUBLIC_VERCEL_ENV
               ? `https://${url}`
-              : `http://${data.subdomain}.localhost:3000`
+              : `http://localhost:3000${data.slug}.`
           }
           target="_blank"
           rel="noreferrer"

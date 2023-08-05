@@ -109,7 +109,7 @@ const SidebarNav = ({ children }: NavProps) => {
         },
         {
           name: "Posts",
-          href: `/site/${id}`,
+          href: `/team/${slug}`,
           isActive: segments.length === 2,
           icon: <Pencil2Icon width={18} />,
         },
@@ -127,13 +127,13 @@ const SidebarNav = ({ children }: NavProps) => {
         },
         {
           name: "Analytics",
-          href: `/team/${id}/analytics`,
+          href: `/team/${slug}/analytics`,
           isActive: segments.includes("analytics"),
           icon: <BarChartIcon width={18} />,
         },
         {
           name: "Settings",
-          href: `/team/${id}/settings`,
+          href: `/team/${slug}/settings`,
           isActive: segments.includes("settings"),
           icon: <GearIcon width={18} />,
         },
@@ -184,7 +184,7 @@ const SidebarNav = ({ children }: NavProps) => {
         icon: <GearIcon width={18} />,
       },
     ];
-  }, [segments, id, siteId]);
+  }, [segments, id, siteId, slug]);
 
   const externalLinks = useMemo(() => {
     if (segments[0] === "dev") {

@@ -5,11 +5,11 @@ import { updateSite } from "@/lib/actions";
 export default async function SiteSettingsDomains({
   params,
 }: {
-  params: { id: string };
+  params: { slug: string };
 }) {
-  const data = await prisma.site.findUnique({
+  const data = await prisma.team.findUnique({
     where: {
-      id: params.id,
+      slug: params.slug,
     },
   });
 
@@ -22,7 +22,7 @@ export default async function SiteSettingsDomains({
         inputAttrs={{
           name: "subdomain",
           type: "text",
-          defaultValue: data?.subdomain!,
+          defaultValue: data?.slug!,
           placeholder: "subdomain",
           maxLength: 32,
         }}
@@ -35,7 +35,7 @@ export default async function SiteSettingsDomains({
         inputAttrs={{
           name: "customDomain",
           type: "text",
-          defaultValue: data?.customDomain!,
+          defaultValue: data?.slug!,
           placeholder: "yourdomain.com",
           maxLength: 64,
           pattern: "^[a-z0-9]+([\\-\\.]{1}[a-z0-9]+)*\\.[a-z]{2,5}$",

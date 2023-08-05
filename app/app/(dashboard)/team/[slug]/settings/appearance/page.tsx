@@ -5,11 +5,11 @@ import { updateSite } from "@/lib/actions";
 export default async function SiteSettingsAppearance({
   params,
 }: {
-  params: { id: string };
+  params: { slug: string };
 }) {
   const data = await prisma.site.findUnique({
     where: {
-      id: params.id,
+      id: params.slug,
     },
   });
 

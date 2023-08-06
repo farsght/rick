@@ -1,14 +1,14 @@
 import { ReactNode, Suspense } from "react";
-import Profile from "@/components/profile";
-import Nav from "@/components/nav";
+
 import SidebarNav from "@/components/nav/sidebar-nav";
 import { UserAccountNav } from "@/components/user/user-account-nav";
 import { getSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import TabNav from "@/components/nav/tab-nav";
-import { ModeToggle } from "@/components/mode-toggle";
 
+import { ModeToggle } from "@/components/mode-toggle";
+import TeamSwitcher from "@/components/team/team-switcher";
 import { ExamplesNav } from "@/components/nav/examples-nav";
+
 export default async function DashboardLayout({
   children,
 }: {
@@ -18,6 +18,17 @@ export default async function DashboardLayout({
   if (!session?.user) {
     redirect("/login");
   }
+  const teams = await prisma.team.findMany({
+    where: {
+      users: {
+        some: {
+          userId: session.user.id,
+          role: "member",
+        },
+      },
+    },
+  });
+  const team = teams;
 
   return (
     <div>
@@ -38,6 +49,7 @@ export default async function DashboardLayout({
           <div className="container flex h-16 items-center ">
             <div className="flex flex-1 items-center justify-end space-x-4 ">
               <nav className="mt-4 flex items-end space-x-8 px-8 ">
+                <TeamSwitcher />
                 <ExamplesNav />
                 <ModeToggle />
               </nav>

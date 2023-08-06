@@ -6,6 +6,8 @@ import {
 import { DomainVerificationStatusProps } from "@/lib/types";
 import { NextResponse } from "next/server";
 
+export const runtime = "edge";
+
 export async function GET(
   _req: Request,
   { params }: { params: { slug: string } },

@@ -17,6 +17,7 @@ import {
   MixIcon,
   PaperPlaneIcon,
   Pencil2Icon,
+  BoxModelIcon,
   ReaderIcon,
   ReloadIcon,
   SunIcon,
@@ -108,22 +109,35 @@ const SidebarNav = ({ children }: NavProps) => {
           icon: <ArrowLeftIcon width={18} />,
         },
         {
-          name: "Posts",
+          name: `${slug}`,
           href: `/team/${slug}`,
           isActive: segments.length === 2,
           icon: <Pencil2Icon width={18} />,
         },
         {
+          name: "Projects",
+          href: `/team/${slug}/projects`,
+          isActive: segments.includes("projects"),
+          icon: <BoxModelIcon width={18} />,
+        },
+
+        {
           name: "Email",
           href: `/team/${id}/email`,
           isActive: segments.includes("email"),
-          icon: <EnvelopeClosedIcon width={18} />,
+          icon: <PaperPlaneIcon width={18} />,
         },
         {
           name: "AI",
           href: `/team/${id}/ai`,
           isActive: segments.includes("ai"),
           icon: <PiRobot width={18} />,
+        },
+        {
+          name: "Flows",
+          href: `/team/${id}/flows`,
+          isActive: segments.includes("flows"),
+          icon: <LightningBoltIcon width={18} />,
         },
         {
           name: "Analytics",
@@ -269,7 +283,7 @@ const SidebarNav = ({ children }: NavProps) => {
       >
         <div className="grid gap-2">
           <div className="flex items-center space-x-2 rounded-md  ">
-            <div className="h-24 rotate-[30deg] border-l border-muted" />
+            <div className="h-24 rotate-[30deg]  border-muted" />
             <Link href="/" className=" items-center space-x-1 md:flex">
               <span className=" ml-2 text-3xl font-extrabold leading-tight tracking-tighter sm:text-2xl md:text-2xl lg:text-2xl">
                 {siteConfig.name}

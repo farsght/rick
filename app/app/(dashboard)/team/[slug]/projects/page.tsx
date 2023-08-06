@@ -6,11 +6,11 @@ import DeleteSiteForm from "@/components/form/delete-site-form";
 export default async function SiteSettingsIndex({
   params,
 }: {
-  params: { id: string };
+  params: { slug: string };
 }) {
-  const data = await prisma.site.findUnique({
+  const data = await prisma.team.findUnique({
     where: {
-      id: params.id,
+      id: params.slug,
     },
   });
 

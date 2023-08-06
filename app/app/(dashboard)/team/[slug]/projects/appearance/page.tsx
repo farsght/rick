@@ -5,11 +5,11 @@ import { updateSite } from "@/lib/actions";
 export default async function SiteSettingsAppearance({
   params,
 }: {
-  params: { id: string };
+  params: { slug: string };
 }) {
-  const data = await prisma.site.findUnique({
+  const data = await prisma.team.findUnique({
     where: {
-      id: params.id,
+      id: params.slug,
     },
   });
 
@@ -55,7 +55,7 @@ export default async function SiteSettingsAppearance({
         inputAttrs={{
           name: "message404",
           type: "text",
-          defaultValue: data?.message404!,
+          defaultValue: data?.font!,
           placeholder: "Blimey! You've found a page that doesn't exist.",
           maxLength: 240,
         }}

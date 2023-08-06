@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { notFound, redirect } from "next/navigation";
 import Editor from "@/components/editor";
 import "@/styles/prosemirror.css";
+
 export default async function PostPage({ params }: { params: { id: string } }) {
   const session = await getSession();
   if (!session) {

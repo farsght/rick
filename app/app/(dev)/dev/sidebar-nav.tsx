@@ -1,6 +1,6 @@
 "use client";
 import { PiRobot } from "react-icons/pi";
-import { siteConfig } from "@/config/site";
+
 import {
   ArrowLeftIcon,
   BarChartIcon,
@@ -22,19 +22,8 @@ import {
   ReloadIcon,
   SunIcon,
 } from "@radix-ui/react-icons";
-import {
-  ArrowLeft,
-  BarChart3,
-  Globe,
-  Layout,
-  LayoutDashboard,
-  Megaphone,
-  Menu,
-  Newspaper,
-  Settings,
-} from "lucide-react";
+import { Menu } from "lucide-react";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   useParams,

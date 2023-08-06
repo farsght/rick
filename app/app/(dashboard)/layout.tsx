@@ -18,17 +18,6 @@ export default async function DashboardLayout({
   if (!session?.user) {
     redirect("/login");
   }
-  const teams = await prisma.team.findMany({
-    where: {
-      users: {
-        some: {
-          userId: session.user.id,
-          role: "member",
-        },
-      },
-    },
-  });
-  const team = teams;
 
   return (
     <div>

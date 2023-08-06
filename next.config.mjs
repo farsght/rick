@@ -6,6 +6,13 @@ const nextConfig = {
     appDir: true,
     serverActions: true,
   },
+  webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {
+    config.resolve.alias.canvas = false;
+    config.resolve.alias.encoding = false;
+    config.experiments = { ...config.experiments, topLevelAwait: true };
+    return config;
+  },
+
   images: {
     domains: [
       "public.blob.vercel-storage.com",
@@ -25,4 +32,5 @@ const nextConfig = {
   },
   reactStrictMode: false,
 };
+
 export default nextConfig;

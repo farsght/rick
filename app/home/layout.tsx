@@ -1,5 +1,5 @@
 import { SiteHeaderDropDown } from "@/components/nav/site-header-dropdown";
-export const runtime = "edge";
+
 interface MarketingLayoutProps {
   children: React.ReactNode;
 }

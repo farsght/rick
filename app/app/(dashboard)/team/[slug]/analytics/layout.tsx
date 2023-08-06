@@ -1,8 +1,8 @@
 import { ReactNode } from "react";
 import { getSession } from "@/lib/auth";
 import prisma from "@/lib/prisma";
-import { notFound, redirect } from "next/navigation";
-import SiteSettingsNav from "./nav";
+import { redirect } from "next/navigation";
+import AnalyticsNav from "./nav";
 
 export default async function SiteAnalyticsLayout({
   params,
@@ -36,7 +36,7 @@ export default async function SiteAnalyticsLayout({
           {data.name} Analytics
         </h1>
       </div>
-      <SiteSettingsNav />
+      <AnalyticsNav />
       {children}
     </>
   );

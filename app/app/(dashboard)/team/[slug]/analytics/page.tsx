@@ -24,8 +24,6 @@ export default async function SiteAnalytics({
     },
   });
 
-  const url = `${data.slug}.${process.env.NEXT_PUBLIC_ROOT_DOMAIN}`;
-
   return (
     <>
       <div className="flex items-center justify-center sm:justify-start">

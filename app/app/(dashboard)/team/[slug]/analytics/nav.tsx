@@ -4,25 +4,25 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useParams, useSelectedLayoutSegment } from "next/navigation";
 
-export default function SiteSettingsNav() {
+export default function AnalyticsNav() {
   const { slug } = useParams() as { slug?: string };
   const segment = useSelectedLayoutSegment();
 
   const navItems = [
     {
-      name: "General",
-      href: `/team/${slug}/settings`,
+      name: "Overview",
+      href: `/team/${slug}/analytics`,
       segment: null,
     },
     {
-      name: "Members",
-      href: `/team/${slug}/settings/domains`,
-      segment: "domains",
+      name: "Camapaigns",
+      href: `/team/${slug}/analytics/campaigns`,
+      segment: "campaigns",
     },
     {
-      name: "Appearance",
-      href: `/team/${slug}/settings/appearance`,
-      segment: "appearance",
+      name: "Emails",
+      href: `/team/${slug}/analytics/emails`,
+      segment: "emails",
     },
   ];
 

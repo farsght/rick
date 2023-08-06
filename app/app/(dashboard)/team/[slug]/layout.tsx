@@ -14,30 +14,6 @@ export default async function SiteLayout({ params, children }) {
   if (!session) {
     redirect("/login");
   }
-  const data = await prisma.team.findUnique({
-    where: {
-      slug: params.slug,
-      users: {
-        some: {
-          userId: session.user.id,
-          role: "member",
-        },
-      },
-    },
-  });
-
-  const members = await prisma.teamUser.findMany({
-    where: {
-      teamId: data.id,
-    },
-    include: {
-      user: true,
-    },
-  });
-
-  if (!data) {
-    notFound();
-  }
 
   return (
     <div className="flex max-w-screen-xl flex-col space-y-12 p-8">

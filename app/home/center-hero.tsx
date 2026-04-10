@@ -32,7 +32,7 @@ export default function CenterHero() {
           </p>
           <div className="space-x-4">
             <Link
-              href="https://app.rick.build/login"
+              href="http://app.localhost:3000/login"
               className={cn(buttonVariants({ size: "lg" }))}
             >
               Get Started

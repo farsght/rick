@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import Sites from "@/components/site/sites";
 import OverviewStats from "@/components/overview-stats";
 import Posts from "@/components/post/posts";
-
 import PlacholderCard from "@/components/placeholder-card";
 import OverviewSitesCTA from "@/components/site/overview-sites-cta";
 

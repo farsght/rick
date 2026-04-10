@@ -23,7 +23,7 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   pages: {
-    signIn: `/login`,
+    signIn: "/login",
     verifyRequest: `/login`,
     error: "/login", // Error code passed in query string as ?error=
   },

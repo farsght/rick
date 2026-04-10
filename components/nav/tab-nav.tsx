@@ -175,7 +175,7 @@ export default function TabNav({ children }: { children: ReactNode }) {
         {
           name: "Sources",
           label: "sources",
-          href: `/dash/bots`,
+          href: "/dash/bots",
           isActive: segments.includes("sources"),
         },
         {
